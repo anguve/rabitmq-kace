@@ -1,0 +1,172 @@
+[
+  {
+    "id": "97c80ca8-68f3-4ce8-ba4d-a4517bb852e1",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.598Z",
+    "nmAsistencia": "202605150268699",
+    "roundIndex": 8,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "8f49f019-90ea-490f-91ec-8c28f9b87d8d",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.587Z",
+    "nmAsistencia": "202605150268697",
+    "roundIndex": 6,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "d14ff2f7-cfa5-44c2-90de-ecee5900975d",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.566Z",
+    "nmAsistencia": "202605150268692",
+    "roundIndex": 1,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "6f6554af-abf8-4a7b-99da-a4fae64cddd9",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.539Z",
+    "nmAsistencia": "202605150268694",
+    "roundIndex": 3,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "5d162ffa-a42e-468e-a3e2-4a9d1b708c74",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.538Z",
+    "nmAsistencia": "202605150268696",
+    "roundIndex": 5,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "9b1540ba-341c-4e18-94e9-d34a6daa70eb",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.529Z",
+    "nmAsistencia": "202605150268693",
+    "roundIndex": 2,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "23328afe-95d7-425e-830d-e5cfcd0c580f",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.506Z",
+    "nmAsistencia": "202605150268695",
+    "roundIndex": 4,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "5265b320-09e4-46e4-88e1-1c180b8dba3b",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.457Z",
+    "nmAsistencia": "202605150268701",
+    "roundIndex": 10,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "59b4ef70-bfef-4f3c-ab96-d0a78000a50d",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:50.404Z",
+    "nmAsistencia": "202605150268698",
+    "roundIndex": 7,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  },
+  {
+    "id": "b472eb7e-ff60-426d-afb9-eb39c826bfc1",
+    "type": "caso",
+    "completedAt": "2026-05-15T16:29:49.969Z",
+    "nmAsistencia": "202605150268700",
+    "roundIndex": 9,
+    "roundTotal": 1,
+    "runId": null,
+    "estados": [
+      "Abierto",
+      "Abierto",
+      "Aceptado",
+      "Finalizado"
+    ],
+    "flujo": "Abierto → Abierto → Aceptado → Finalizado",
+    "status": "completo"
+  }
+]

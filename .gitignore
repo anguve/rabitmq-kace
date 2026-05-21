@@ -1,0 +1,5 @@
+node_modules/
+.env
+playwright-report/
+test-results/
+# Los JSON en data/ son configuraciones e historial local del usuario

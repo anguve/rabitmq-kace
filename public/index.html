@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot RabbitMQ — Expedientes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Robot RabbitMQ</h1>
+      <p class="subtitle">Por ronda: N mensajes con el mismo expediente; entre rondas cambia nmAsistencia (+1 en los últimos 5 dígitos)</p>
+    </header>
+
+    <section class="panel config">
+      <h2>Conexión</h2>
+      <div class="grid-2">
+        <label>
+          URL de la cola
+          <input type="url" id="queueUrl" />
+        </label>
+        <label>
+          Espera entre envíos (segundos)
+          <input type="number" id="delaySeconds" min="0" max="120" value="5" />
+        </label>
+        <label>
+          nmAsistencia inicial (expediente)
+          <input type="text" id="baseNmAsistencia" inputmode="numeric" pattern="[0-9]*" />
+        </label>
+        <label>
+          Cantidad de rondas
+          <input type="number" id="rounds" min="1" max="999" value="3" />
+        </label>
+        <label>
+          Usuario RabbitMQ
+          <input type="text" id="username" autocomplete="username" />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" id="password" autocomplete="current-password" />
+        </label>
+      </div>
+      <p class="hint">Las credenciales también pueden ir en <code>.env</code> (RMQ_USER / RMQ_PASSWORD). La contraseña no se guarda en configuraciones.</p>
+    </section>
+
+    <section class="panel saved-configs">
+      <h2>Configuraciones guardadas</h2>
+      <div class="saved-config-toolbar">
+        <label class="grow">
+          Nombre de la configuración
+          <input type="text" id="configName" placeholder="Ej: Prueba GRUA producción" />
+        </label>
+        <button type="button" id="btnSaveConfig" class="btn secondary">Guardar actual</button>
+      </div>
+      <div id="savedConfigList" class="item-list"></div>
+    </section>
+
+    <section class="panel payloads">
+      <div class="payloads-header">
+        <h2>Payloads JSON — Escenarios</h2>
+      </div>
+      <p class="hint"><strong>Guardar</strong> guarda el escenario con sus JSON y cuántos payloads enviar en cada ejecución.</p>
+      <div class="scenario-toolbar">
+        <p class="scenario-current">Editando: <strong id="scenarioCurrentLabel">—</strong></p>
+        <label class="grow">
+          Cargar escenario
+          <select id="scenarioSelect"></select>
+        </label>
+        <label class="scenario-send-count">
+          Payloads a enviar (este escenario)
+          <input type="number" id="sendPayloadCount" min="1" max="10" value="5" title="Se guarda al pulsar Guardar" />
+        </label>
+      </div>
+      <details class="import-paste-panel" id="importPastePanel">
+        <summary>Importar escenario desde pegado (JSON dinámico)</summary>
+        <p class="hint">Pegue uno o varios JSON seguidos (o un array <code>[...]</code>). Se detectan cuántos pasos hay y el nombre de cada estado (<code>dsEstadoServicio</code>).</p>
+        <textarea id="pastePayloadsInput" class="paste-input" rows="14" placeholder='Pegue aquí: { "dsEstadoServicio": "Abierto", ... }&#10;{ "dsEstadoServicio": "Aceptado", ... }'></textarea>
+        <p id="pastePreview" class="paste-preview">Vista previa: —</p>
+        <div class="scenario-actions">
+          <button type="button" id="btnPreviewPaste" class="btn secondary">Vista previa</button>
+          <button type="button" id="btnApplyPaste" class="btn secondary">Cargar en editor</button>
+          <button type="button" id="btnImportPasteSave" class="btn primary">Importar y guardar escenario</button>
+        </div>
+      </details>
+      <div class="scenario-actions">
+        <button type="button" id="btnSaveScenario" class="btn primary">Guardar</button>
+        <button type="button" id="btnNewScenario" class="btn secondary">Nuevo escenario</button>
+        <button type="button" id="btnReloadDefaults" class="btn secondary">Plantilla base GRUA</button>
+        <button type="button" id="btnLoadPlomeroExample" class="btn secondary">Ejemplo Plomero (3 pasos)</button>
+      </div>
+      <h3 class="scenario-list-title">Escenarios guardados (Usar · Eliminar: clic dos veces)</h3>
+      <div id="scenarioList" class="scenario-list"></div>
+      <div class="tabs" id="payloadTabs"></div>
+      <label class="editor-label">
+        Payload <span id="activePayloadLabel">1</span>
+        <textarea id="payloadEditor" spellcheck="false"></textarea>
+      </label>
+    </section>
+
+    <section class="panel run-mode">
+      <h2>Ejecutar</h2>
+      <div class="mode-switch" role="tablist">
+        <label class="mode-option">
+          <input type="radio" name="runMode" value="visible" checked />
+          <span>Robot visible</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="runMode" value="api" />
+          <span>Por debajo (API)</span>
+        </label>
+      </div>
+
+      <div class="run-common">
+        <div class="grid-2">
+          <label>
+            Expedientes a ejecutar
+            <input type="number" id="parallelCount" min="1" max="50" value="1" />
+          </label>
+          <label>
+            Máx. en paralelo
+            <input type="number" id="maxConcurrent" min="1" max="50" value="3" />
+          </label>
+        </div>
+        <p id="nmPreview" class="nm-preview">Rango nm: —</p>
+        <p id="roundsHint" class="hint hidden">Con <strong>1 expediente</strong> en robot visible se usan las <strong>rondas</strong> de Conexión. Con 2 o más, cada expediente lleva un nm distinto en paralelo.</p>
+        <p id="parallelScenariosHint" class="hint hidden">Marque escenarios arriba (se rotan si hay más expedientes que escenarios marcados).</p>
+        <div class="scenario-actions">
+          <button type="button" id="btnSelectAllScenarios" class="btn secondary">Marcar todos</button>
+          <button type="button" id="btnSelectNoneScenarios" class="btn secondary">Desmarcar</button>
+        </div>
+      </div>
+
+      <div id="modeVisiblePanel" class="mode-panel">
+        <p class="hint">Abre uno o varios navegadores en RabbitMQ. Misma cantidad de expedientes y paralelismo que el modo API.</p>
+      </div>
+
+      <div id="modeApiPanel" class="mode-panel hidden">
+        <p class="hint">Sin ventana: publica por API (más rápido). Hasta 50 expedientes en paralelo.</p>
+      </div>
+
+      <button type="button" id="btnStartRun" class="btn primary btn-start-run">Ejecutar</button>
+
+      <div class="run-footer">
+        <button type="button" id="btnStop" class="btn danger" disabled>Detener</button>
+        <span id="runBadge" class="badge idle">Inactivo</span>
+      </div>
+    </section>
+
+    <section class="panel history">
+      <div class="payloads-header">
+        <h2>Historial de nmAsistencia</h2>
+        <div class="history-actions">
+          <button type="button" id="btnCopyHistory" class="btn secondary">Copiar todos (nm + estados)</button>
+          <button type="button" id="btnClearHistory" class="btn danger">Vaciar historial</button>
+        </div>
+      </div>
+      <p id="historyToolbarHint" class="hint"></p>
+      <label class="grow">
+        Buscar expediente
+        <input type="text" id="historySearch" placeholder="Últimos dígitos o número completo" />
+      </label>
+      <p class="hint">Cada fila = un caso completado con los estados enviados en orden.</p>
+      <div class="table-wrap">
+        <table class="history-table" id="historyTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha / hora</th>
+              <th>nmAsistencia (caso)</th>
+              <th>Ronda</th>
+              <th>Flujo (estados)</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+      <p id="historyEmpty" class="empty-hint hidden">Sin casos registrados. Ejecute el robot para ver filas aquí.</p>
+    </section>
+
+    <section class="panel status">
+      <h2>Progreso y logs</h2>
+      <div id="progressBar" class="progress hidden">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p id="progressText" class="progress-text">—</p>
+      <pre id="logOutput" class="logs"></pre>
+    </section>
+  </div>
+
+  <script src="app.js?v=20260515b"></script>
+</body>
+</html>

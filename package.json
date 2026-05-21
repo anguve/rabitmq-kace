@@ -1,0 +1,15 @@
+{
+  "name": "automatizacion-expediente-rmq",
+  "version": "1.0.0",
+  "description": "Robot para publicar mensajes en RabbitMQ Management UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "playwright": "^1.52.0"
+  }
+}
